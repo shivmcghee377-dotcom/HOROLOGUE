@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian-black: #111212;
+  --color-platinum-silver: #C6C8C7;
+  --color-graphite: #292C2D;
+  --color-porcelain-white: #F2F0EB;
+  --color-slate-grey: #777C7D;
+  --color-gunmetal: #3D4243;
+
+  --color-surface: #111212;
+  --color-on-surface: #F2F0EB;
+  --color-surface-container: #292C2D;
+  --color-on-surface-container: #F2F0EB;
+  --color-surface-container-high: #3D4243;
+  --color-on-surface-container-high: #F2F0EB;
+  --color-surface-editorial: #F2F0EB;
+  --color-on-surface-editorial: #111212;
+  --color-primary: #C6C8C7;
+  --color-on-primary: #111212;
+  --color-on-surface-muted: #A9ABAC;
+  --color-outline: #3D4243;
+  --color-outline-subtle: #292C2D;
+  --color-error: #BA1A1A;
+  --color-success: #2D8D50;
+
+  --font-wordmark: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-label: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --radius-none: 0px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #111212;
+    color: #F2F0EB;
+    font-family: var(--font-body);
+  }
+
+  body {
+    background-color: #111212;
+    color: #F2F0EB;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #C6C8C7;
+    color: #111212;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.horologue-wordmark {
+  font-family: var(--font-wordmark);
+  letter-spacing: 0.24em;
+  font-weight: 500;
+}
+
+.horologue-eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+}
+
+.horologue-cta-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

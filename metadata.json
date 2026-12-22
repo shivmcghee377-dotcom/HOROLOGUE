@@ -1,0 +1,6 @@
+{
+  "name": "HOROLOGUE",
+  "description": "Swiss haute horlogerie showcase featuring curated timepiece collections, technical specifications, and private allocation enquiries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronomètre Souverain REF. HR-104 — HOROLOGUE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="354b1c78292b5bed===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#111212',
+        'platinum-silver': '#C6C8C7',
+        'graphite': '#292C2D',
+        'porcelain-white': '#F2F0EB',
+        'slate-grey': '#777C7D',
+        'gunmetal': '#3D4243',
+        'surface': '#111212',
+        'on-surface': '#F2F0EB',
+        'surface-container': '#292C2D',
+        'on-surface-container': '#F2F0EB',
+        'surface-container-high': '#3D4243',
+        'on-surface-container-high': '#F2F0EB',
+        'surface-editorial': '#F2F0EB',
+        'on-surface-editorial': '#111212',
+        'primary': '#C6C8C7',
+        'on-primary': '#111212',
+        'on-surface-muted': '#A9ABAC',
+        'outline': '#3D4243',
+        'outline-subtle': '#292C2D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'warning': '#D97706',
+        'success': '#2D8D50',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '112px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'wordmark': ['"Cormorant Garamond"', 'sans-serif'],
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark-lg': ['28px', { lineHeight: '32px', letterSpacing: '6px', fontWeight: '500' }],
+        'wordmark-sm': ['20px', { lineHeight: '24px', letterSpacing: '4px', fontWeight: '500' }],
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'image-reveal': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'image-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Minimalist Navigation Header (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../homepage/Homepage.html" class="font-wordmark text-wordmark-sm md:text-wordmark-lg text-on-surface uppercase shrink-0" data-design-text-token="wordmark-lg">
+          HOROLOGUE
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/Homepage.html" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Home</a>
+          <a href="../catalogue/Catalogue.html" class="font-label text-label-md uppercase text-on-surface border-b border-primary pb-gutter-xs" data-design-text-token="label-md">Collections</a>
+          <a href="../homepage/Homepage.html#our-story" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Our Story</a>
+          <a href="../homepage/Homepage.html#our-craft" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Our Craft</a>
+          <a href="../homepage/Homepage.html#contact" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">Contact</a>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 border border-outline text-on-surface hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline bg-surface-container px-gutter-lg py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+          <a href="../homepage/Homepage.html" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-md">Home</a>
+          <a href="../catalogue/Catalogue.html" class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Collections</a>
+          <a href="../homepage/Homepage.html#our-story" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-md">Our Story</a>
+          <a href="../homepage/Homepage.html#our-craft" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-md">Our Craft</a>
+          <a href="../homepage/Homepage.html#contact" class="font-label text-label-md uppercase text-on-surface-muted hover:text-on-surface" data-design-text-token="label-md">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Breadcrumb Bar -->
+      <div class="border-b border-outline bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-md flex flex-wrap items-center gap-gutter-sm">
+          <a href="../catalogue/Catalogue.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>The Collection</span>
+          </a>
+          <span class="font-label text-label-sm text-on-surface-muted">/</span>
+          <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Classic</span>
+          <span class="font-label text-label-sm text-on-surface-muted">/</span>
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">REF. HR-104</span>
+        </div>
+      </div>
+
+      <!-- Product Hero & Details -->
+      <section class="border-b border-outline bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Large Photography + Thumbnails -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div class="border border-outline bg-surface-container aspect-[3/4] overflow-hidden">
+                <img id="main-watch-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCnonKbC9pyuynXeLxX7UXUf-JVZtOUPg4OE_A3yusgEeemFJFlP_XXLWf90QoApGPbbyaqNeODZKuJMXVu733sEMw0MI1VkAocb_lIqbqKGm5tWhdE97kbjOxVF1xH7M2m17BSjYtPxggK276SHTW8kp4gLklFffvp2jorbJ7hR5Pik0UHHI5ZxFL7fOJcN_lOFprSz2GpgZ-2fTTFb7o4MrvrdeJmjmioADuTI-M481wMWAlIpsPJ_g" alt="Chronomètre Souverain REF. HR-104 front studio photograph" class="w-full h-full object-cover" data-stitch-original-src="9d8b6c99337a85db===../../images/watch_souverain.jpg">
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-md">
+                <button type="button" data-img="../../images/watch_souverain.jpg" data-alt="Chronomètre Souverain front dial view" class="thumb-btn border border-primary bg-surface-container aspect-[4/3] overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnonKbC9pyuynXeLxX7UXUf-JVZtOUPg4OE_A3yusgEeemFJFlP_XXLWf90QoApGPbbyaqNeODZKuJMXVu733sEMw0MI1VkAocb_lIqbqKGm5tWhdE97kbjOxVF1xH7M2m17BSjYtPxggK276SHTW8kp4gLklFffvp2jorbJ7hR5Pik0UHHI5ZxFL7fOJcN_lOFprSz2GpgZ-2fTTFb7o4MrvrdeJmjmioADuTI-M481wMWAlIpsPJ_g" alt="Dial view" class="w-full h-full object-cover" data-stitch-original-src="9d8b6c99337a85db===../../images/watch_souverain.jpg">
+                </button>
+                <button type="button" data-img="../../images/craft_movement.jpg" data-alt="Calibre HR-01 exhibition caseback movement" class="thumb-btn border border-outline hover:border-primary bg-surface-container aspect-[4/3] overflow-hidden transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSxnOv81MLxRdXEXlf6jbJXRok-qtv_7RuF9HqIZfszoW1SIImUAVO7qhz-hX4nfzNu7D90AF1qnqiZPNWcedVrwtVqKCCr7oZNYEXvSFYWijAJLSmtOXP3nUm49L9knx7vMwpfGTX3KF6viEt_SYdCZT2_EP7OgQRnaHgs1u1KoXFx_Cay9eXr09OoItx5UQkZ0Qm4kuUXyG-5AGZKwEOjloeKgFCg0DreRiug0ybRYDMnjlX2kY" alt="Movement view" class="w-full h-full object-cover" data-stitch-original-src="54ae1eb743638d45===../../images/craft_movement.jpg">
+                </button>
+                <button type="button" data-img="../../images/hero_timepiece.jpg" data-alt="Chronomètre Souverain oblique case profile" class="thumb-btn border border-outline hover:border-primary bg-surface-container aspect-[4/3] overflow-hidden transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuwriHzQYdg7HVmC2cAcVjxamAPE-X60vc69eNq6RdhKoLlxBWjBShMFR_y7sPIOqiT6YbIksOsjR-J27fzepIVfXQl0jprHaE9-RAZHsUoUTG7f_5d2JrJXD-NrpqHPOytHOrTOLu2zP4eL73rbx_eofbUPfZUekFAR1PtemQ2RAmvQiR5z4rS4kqxX3cCNl4Y10P5s51EYtWVLHDWTR2GoyTog3xi7P4LyXNcgJvZNx9YILRhKCa" alt="Case profile view" class="w-full h-full object-cover" data-stitch-original-src="95f4d25689cf374d===../../images/hero_timepiece.jpg">
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Identity, Variations, Enquiry -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-xl">
+              <div class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-outline">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span class="font-label text-label-md uppercase text-primary" data-design-text-token="label-md">The Classic Collection</span>
+                  <span class="font-label text-label-md uppercase text-on-surface-muted tabular-nums" data-design-text-token="label-md">REF. HR-104</span>
+                </div>
+                <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+                  Chronomètre Souverain
+                </h1>
+                <div class="pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <span id="detail-price" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">
+                    CHF 38,500
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                    Indicative price, excluding local taxes · Available by private allocation
+                  </span>
+                </div>
+              </div>
+
+              <p class="font-body text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">
+                An emblem of Geneva restraint. The Chronomètre Souverain pairs a slim 39mm hand-turned case with an obsidian guilloché dial and our twin-barrel manual-winding Calibre HR-01.
+              </p>
+
+              <!-- Available Variations -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md uppercase text-on-surface" data-design-text-token="label-md">Available Variations</span>
+                  <span id="selected-variation-label" class="font-body text-body-sm text-primary" data-design-text-token="body-sm">Platinum 950 / Obsidian Dial</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-gutter-sm">
+                  <button type="button" data-variation="Platinum 950 / Obsidian Dial" data-price="CHF 38,500" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="variation-btn text-left bg-surface-container border border-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Platinum 950 / Obsidian Dial</span>
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Matte black alligator strap · Platinum pin buckle</span>
+                    </div>
+                    <span class="font-body text-body-md text-primary tabular-nums shrink-0" data-design-text-token="body-md">CHF 38,500</span>
+                  </button>
+
+                  <button type="button" data-variation="18k Rose Gold / Porcelain Dial" data-price="CHF 34,200" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="variation-btn text-left bg-surface-container border border-outline hover:border-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">18k Rose Gold / Porcelain Dial</span>
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dark espresso alligator strap · 18k rose gold buckle</span>
+                    </div>
+                    <span class="font-body text-body-md text-primary tabular-nums shrink-0" data-design-text-token="body-md">CHF 34,200</span>
+                  </button>
+
+                  <button type="button" data-variation="Brushed Titanium / Slate Dial" data-price="CHF 29,800" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="variation-btn text-left bg-surface-container border border-outline hover:border-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Brushed Titanium / Slate Dial</span>
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Anthracite calfskin strap · Titanium folding clasp</span>
+                    </div>
+                    <span class="font-body text-body-md text-primary tabular-nums shrink-0" data-design-text-token="body-md">CHF 29,800</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Enquiry CTA (No Cart / No Checkout) -->
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm">
+                <button id="open-enquiry-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-primary text-on-primary rounded-none border border-primary hover:bg-porcelain-white hover:border-porcelain-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change uppercase tracking-widest">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Purchase Enquiry</span>
+                </button>
+                <span class="font-body text-body-sm text-on-surface-muted text-center" data-design-text-token="body-sm">
+                  Direct consultation with our Geneva horological concierge · No online payment
+                </span>
+              </div>
+
+              <!-- Inline Private Enquiry Panel (Toggled by Button) -->
+              <div id="detail-enquiry-panel" class="hidden border border-primary bg-surface-container p-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline mb-gutter-md">
+                  <span class="font-label text-label-md uppercase text-primary" data-design-text-token="label-md">Private Allocation Enquiry · REF. HR-104</span>
+                  <button id="close-enquiry-btn" type="button" aria-label="Close enquiry panel" class="text-on-surface-muted hover:text-on-surface">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <form id="detail-enquiry-form" class="flex flex-col gap-gutter-md">
+                  <input type="hidden" id="enquiry-variation-input" value="Platinum 950 / Obsidian Dial">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Full Name</span>
+                    <input type="text" required placeholder="Henri de Montmollin" class="w-full bg-surface text-on-surface placeholder-slate-grey border border-outline focus:border-primary focus:ring-0 rounded-none px-gutter-md py-gutter-sm font-body text-body-md">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Email Address</span>
+                    <input type="email" required placeholder="client@domain.ch" class="w-full bg-surface text-on-surface placeholder-slate-grey border border-outline focus:border-primary focus:ring-0 rounded-none px-gutter-md py-gutter-sm font-body text-body-md">
+                  </label>
+                  <button type="submit" class="w-full py-gutter-md bg-primary text-on-primary font-label text-label-md uppercase tracking-widest hover:bg-porcelain-white transition-colors duration-state-change">
+                    Confirm Enquiry Request
+                  </button>
+                  <span id="detail-enquiry-status" class="hidden font-body text-body-sm text-success" data-design-text-token="body-sm">
+                    Enquiry received for REF. HR-104. Our concierge will contact you shortly.
+                  </span>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Specifications -->
+      <section class="border-b border-outline bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md">
+          <div class="flex flex-col gap-gutter-sm pb-gutter-xl border-b border-outline">
+            <span class="font-label text-label-md uppercase text-primary" data-design-text-token="label-md">Calibre &amp; Architecture</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Technical Specifications
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter-xl">
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Calibre</span>
+              <span class="font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">HR-01 In-House Manual-Winding</span>
+            </div>
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Power Reserve</span>
+              <span class="font-body text-body-md text-on-surface text-right tabular-nums" data-design-text-token="body-md">72 Hours (Twin Barrel)</span>
+            </div>
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Frequency</span>
+              <span class="font-body text-body-md text-on-surface text-right tabular-nums" data-design-text-token="body-md">21,600 vph (3 Hz)</span>
+            </div>
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Case Dimensions</span>
+              <span class="font-body text-body-md text-on-surface text-right tabular-nums" data-design-text-token="body-md">39.0 mm × 8.4 mm</span>
+            </div>
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Water Resistance</span>
+              <span class="font-body text-body-md text-on-surface text-right tabular-nums" data-design-text-token="body-md">30 Meters (3 ATM)</span>
+            </div>
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Crystal</span>
+              <span class="font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">Domed Sapphire, Anti-Reflective</span>
+            </div>
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Movement Finish</span>
+              <span class="font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">German Silver, Hand-Beveled Anglage</span>
+            </div>
+            <div class="border-b border-outline py-gutter-lg flex items-baseline justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-on-surface-muted" data-design-text-token="label-md">Certification</span>
+              <span class="font-body text-body-md text-on-surface text-right" data-design-text-token="body-md">Poinçon de Genève</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Companion Timepieces -->
+      <section class="bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-md">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-outline">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md uppercase text-primary" data-design-text-token="label-md">From the Manufacture</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Companion References
+              </h2>
+            </div>
+            <a href="../catalogue/Catalogue.html" class="font-label text-label-md uppercase text-primary hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-md">
+              View All Timepieces
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pt-gutter-xl items-stretch">
+            <a href="ProductDetail.html?ref=HR-208" class="group bg-surface-container border border-outline hover:border-primary p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full aspect-[3/4] bg-surface border border-outline-subtle overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfweyHGYaw4b5bcbX7rl4cffJgeQ29gKq2elDFK0vdDfkRMjnljU_21tUg-tJaixFQcmzo8fQYat4pZKDcmp0U9_zFM5UUb1sMV3ZYpSiBKcLLXgUa5g39SEgMb62ZhmCWjC3UeWWhz72spQR-Bj6pTpYUCoGn9MwYgpCYd-Ytv-KZ7mTsH2ggifZHc9InrCpbyCmNtPN78D21hPS9lmGmFyPKbdjMFPMmn5xHpOLneIiennARq0U9FJo" alt="Régulateur Squelette REF. HR-208" class="w-full h-full object-cover" data-stitch-original-src="c8fafd4433cd14f6===../../images/watch_regulateur.jpg">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">REF. HR-208</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Régulateur Squelette</h3>
+                </div>
+              </div>
+              <span class="font-body text-body-md text-primary tabular-nums pt-gutter-sm border-t border-outline" data-design-text-token="body-md">CHF 54,000</span>
+            </a>
+
+            <a href="ProductDetail.html?ref=HR-312" class="group bg-surface-container border border-outline hover:border-primary p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full aspect-[3/4] bg-surface border border-outline-subtle overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA39eP5eJ5SPZ_0Lkd2ivJFQuumMe72KU-jl3bGvcFIL_s5DiMguyZ4wJheboukXZtldKBTRFIXCfSiAFHaM12pHzczPI3nFqWJfo3N4DgXrq9Io_bKAJ_y-6TYCJ2ffFHZaKmUx8mfu8YJiBFV_otRhMFzjrPjrAFjR8gsYPegzg3NXqrugOqgVTgGvskb0Z13jBor5aAnZHNOfkniwboDpbBZEqZ8vNz-EQTKfxIpl2OmJWr6vi-sIfg" alt="Tourbillon Céleste REF. HR-312" class="w-full h-full object-cover" data-stitch-original-src="7f7905a47fe88f54===../../images/watch_tourbillon.jpg">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">REF. HR-312</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Tourbillon Céleste</h3>
+                </div>
+              </div>
+              <span class="font-body text-body-md text-primary tabular-nums pt-gutter-sm border-t border-outline" data-design-text-token="body-md">CHF 92,000</span>
+            </a>
+
+            <a href="ProductDetail.html?ref=HR-401" class="group bg-surface-container border border-outline hover:border-primary p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-full aspect-[3/4] bg-surface border border-outline-subtle overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7DtXhif45a1QKFuKoswGbNFAEMH4-TEMh1NF2Z040LG4gI0AcueKwxkdqOAgUpFAD0stXlCvkgmHm88mhy3c_cI2fcWT7eWmtlAK7d5x7NxxXFomo5ia4x3U1SPsEveMMsaRmvN77dsoz-ydF2tdGe0Azvh3OiEix8r-1iao9yb67L37vrIDLmKvblaM7i9Ud_6MoJGl7Y1OasUp4LftvlBqczPxrWj0CN54ejMKP4k_qPGP2fpyYqA" alt="Quantième Perpétuel REF. HR-401" class="w-full h-full object-cover" data-stitch-original-src="0c28369282fffb80===../../images/watch_perpetuel.jpg">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">REF. HR-401</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change" data-design-text-token="headline-sm">Quantième Perpétuel</h3>
+                </div>
+              </div>
+              <span class="font-body text-body-md text-primary tabular-nums pt-gutter-sm border-t border-outline" data-design-text-token="body-md">CHF 68,500</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimalist Footer (Shared Shell) -->
+    <footer class="border-t border-outline bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-wordmark text-wordmark-sm text-on-surface uppercase" data-design-text-token="wordmark-sm">HOROLOGUE</span>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Time is your signature.</p>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Navigation</span>
+            <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm">
+              <a href="../homepage/Homepage.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Home</a>
+              <a href="../catalogue/Catalogue.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Collections</a>
+              <a href="../homepage/Homepage.html#our-story" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Our Story</a>
+              <a href="../homepage/Homepage.html#our-craft" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Our Craft</a>
+              <a href="../homepage/Homepage.html#contact" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Contact</a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Connect</span>
+            <div class="flex flex-wrap gap-gutter-lg">
+              <a href="../homepage/Homepage.html#contact" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Instagram</a>
+              <a href="../homepage/Homepage.html#contact" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">LinkedIn</a>
+              <a href="../homepage/Homepage.html#contact" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">Press</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">© 2026 HOROLOGUE SA, Genève. All rights reserved.</span>
+          <span class="font-label text-label-sm uppercase text-on-surface-muted" data-design-text-token="label-sm">Swiss Haute Horlogerie</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var mainImg = document.getElementById('main-watch-image');
+      var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb-btn'));
+      thumbs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var src = btn.getAttribute('data-img');
+          var alt = btn.getAttribute('data-alt');
+          if (mainImg && src) {
+            mainImg.src = src;
+            if (alt) mainImg.alt = alt;
+          }
+          thumbs.forEach(function (t) {
+            t.classList.toggle('border-primary', t === btn);
+            t.classList.toggle('border-outline', t !== btn);
+          });
+        });
+      });
+
+      var variationBtns = Array.prototype.slice.call(document.querySelectorAll('.variation-btn'));
+      var priceEl = document.getElementById('detail-price');
+      var varLabel = document.getElementById('selected-variation-label');
+      var varInput = document.getElementById('enquiry-variation-input');
+      variationBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var vName = btn.getAttribute('data-variation');
+          var vPrice = btn.getAttribute('data-price');
+          if (priceEl && vPrice) priceEl.textContent = vPrice;
+          if (varLabel && vName) varLabel.textContent = vName;
+          if (varInput && vName) varInput.value = vName;
+          variationBtns.forEach(function (b) {
+            b.classList.toggle('border-primary', b === btn);
+            b.classList.toggle('border-outline', b !== btn);
+          });
+        });
+      });
+
+      var openEnquiryBtn = document.getElementById('open-enquiry-btn');
+      var closeEnquiryBtn = document.getElementById('close-enquiry-btn');
+      var enquiryPanel = document.getElementById('detail-enquiry-panel');
+      var enquiryForm = document.getElementById('detail-enquiry-form');
+      var enquiryStatus = document.getElementById('detail-enquiry-status');
+
+      if (openEnquiryBtn && enquiryPanel) {
+        openEnquiryBtn.addEventListener('click', function () {
+          enquiryPanel.classList.remove('hidden');
+          enquiryPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+      if (closeEnquiryBtn && enquiryPanel) {
+        closeEnquiryBtn.addEventListener('click', function () {
+          enquiryPanel.classList.add('hidden');
+        });
+      }
+      if (enquiryForm && enquiryStatus) {
+        enquiryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          enquiryStatus.classList.remove('hidden');
+          enquiryForm.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
